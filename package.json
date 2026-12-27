@@ -1,12 +1,12 @@
 {
   "name": "shinuyakata-rw5",
-  "version": "0.3.7",
+  "version": "0.3.9",
   "private": true,
-  "description": "REDMI Watch 5 visual novel UI source patch, without game content",
+  "description": "Reviewed prologue excerpts and extensible REDMI Watch 5 visual novel framework",
   "license": "MIT",
   "author": "xuanyide",
   "scripts": {
     "build": "node tools/build.cjs",
-    "test": "node --test tests/ui-controls.test.cjs"
+    "test": "node --test tests/*.test.cjs"
   }
 }

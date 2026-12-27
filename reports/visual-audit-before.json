@@ -1,0 +1,438 @@
+{
+  "baselineVersion": "0.3.7",
+  "totalLines": 17394,
+  "missingStageFiles": [],
+  "missingEventFiles": [
+    "ev10j"
+  ],
+  "missingArtCount": 1,
+  "counts": {
+    "bgDiff": 3446,
+    "portraitPresenceDiff": 6288,
+    "multiCharMissingExtraSprites": 1761,
+    "artMissingOps": 43
+  },
+  "bgDiffBreakdown": {
+    "art_instead_of_black": 100,
+    "stale_cg_hiding_stage": 3038,
+    "wrong_stage": 58,
+    "wrong_cg_variant": 170,
+    "missing_or_late_cg": 6,
+    "black_instead_of_art": 74
+  },
+  "portraitDiffBreakdown": {
+    "missing_portrait_due_to_stale_cg": 2305,
+    "missing_portrait": 3216,
+    "ghost_portrait_should_be_hidden": 767
+  },
+  "rootCauses": [
+    "tools/build-story.py:135 & tools/derive-portraits.py:53 read t[-1] instead of t[5] (6502 lines with len==9 lost env)",
+    "tools/build-story.py:139-156 treated showmode==0 event/stage presence as visible (3065 stale CG, 74 blacked-out stage, 43 false artMissing)",
+    "tools/derive-portraits.py:55-68 revived hidden characters (showmode==0) via elif layer[0] in known (767 ghost portraits)",
+    "tools/derive-portraits.py ignored posName==顔 msgwin face filter",
+    "index.ux had single portrait slot while 4627 frames have 2-4 simultaneous stage sprites",
+    "prepare_portraits.py had 12 slug collisions, wrong blood pose priority, wrong canvas parse, layer order/dedup and negative offset bugs"
+  ],
+  "samples": [
+    {
+      "key": "n_s101_0:38",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:39",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:40",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:41",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:42",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:43",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:44",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:45",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:65",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:66",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:67",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:68",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:69",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:70",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:71",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:72",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:73",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:74",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:75",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:76",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:77",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:78",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:79",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:80",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:81",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:82",
+      "type": "bg:art_instead_of_black",
+      "curBg": "event_ev01a",
+      "expBg": "black",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:83",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:84",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:85",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:86",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:87",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:88",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:89",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:90",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:91",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:92",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:93",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:94",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:95",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:96",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:97",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:98",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:99",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 0
+    },
+    {
+      "key": "n_s101_0:113",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 1
+    },
+    {
+      "key": "n_s101_0:113",
+      "type": "pt:missing_portrait_due_to_stale_cg",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 1
+    },
+    {
+      "key": "n_s101_0:114",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 1
+    },
+    {
+      "key": "n_s101_0:114",
+      "type": "pt:missing_portrait_due_to_stale_cg",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 1
+    },
+    {
+      "key": "n_s101_0:115",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 1
+    },
+    {
+      "key": "n_s101_0:115",
+      "type": "pt:missing_portrait_due_to_stale_cg",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 1
+    },
+    {
+      "key": "n_s101_0:116",
+      "type": "bg:stale_cg_hiding_stage",
+      "curBg": "event_ev01a",
+      "expBg": "stage_森_昼",
+      "curPt": "",
+      "expSprites": 1
+    }
+  ]
+}

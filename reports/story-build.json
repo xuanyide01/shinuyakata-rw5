@@ -1,0 +1,23 @@
+{
+  "version": "0.3.9",
+  "effectiveScripts": 69,
+  "sourceScenes": 99,
+  "originalTextRecords": 17394,
+  "includedOriginalRecords": 17394,
+  "pendingSegments": 0,
+  "omittedOriginalRecords": 0,
+  "choices": 11,
+  "runtimeFlowPages": 198,
+  "unresolvedExits": [
+    {
+      "node": "n_s601_2_2",
+      "edge": {
+        "storage": ".txt",
+        "type": 0
+      }
+    }
+  ],
+  "fullOriginalStory": false,
+  "fullGraphIndexed": true,
+  "maxChapterFileBytes": 57825
+}

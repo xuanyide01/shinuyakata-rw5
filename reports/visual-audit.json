@@ -1,0 +1,307 @@
+{
+  "result": "passed",
+  "before": {
+    "version": "0.3.7",
+    "missingArtCount": 1,
+    "missingEventFiles": [
+      "ev10j"
+    ],
+    "artMissingOps": 43,
+    "bgDiff": 3446,
+    "portraitPresenceDiff": 6288,
+    "multiCharMissingExtraSprites": 1761,
+    "bgDiffBreakdown": {
+      "art_instead_of_black": 100,
+      "stale_cg_hiding_stage": 3038,
+      "wrong_stage": 58,
+      "wrong_cg_variant": 170,
+      "missing_or_late_cg": 6,
+      "black_instead_of_art": 74
+    },
+    "portraitDiffBreakdown": {
+      "missing_portrait_due_to_stale_cg": 2305,
+      "missing_portrait": 3216,
+      "ghost_portrait_should_be_hidden": 767
+    },
+    "rootCauses": [
+      "tools/build-story.py:135 & tools/derive-portraits.py:53 read t[-1] instead of t[5] (6502 lines with len==9 lost env)",
+      "tools/build-story.py:139-156 treated showmode==0 event/stage presence as visible (3065 stale CG, 74 blacked-out stage, 43 false artMissing)",
+      "tools/derive-portraits.py:55-68 revived hidden characters (showmode==0) via elif layer[0] in known (767 ghost portraits)",
+      "tools/derive-portraits.py ignored posName==顔 msgwin face filter",
+      "index.ux had single portrait slot while 4627 frames have 2-4 simultaneous stage sprites",
+      "prepare_portraits.py had 12 slug collisions, wrong blood pose priority, wrong canvas parse, layer order/dedup and negative offset bugs"
+    ],
+    "samples": [
+      {
+        "key": "n_s101_0:38",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:39",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:40",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:41",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:42",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:43",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:44",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:45",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:65",
+        "type": "bg:stale_cg_hiding_stage",
+        "curBg": "event_ev01a",
+        "expBg": "stage_森_昼",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:66",
+        "type": "bg:stale_cg_hiding_stage",
+        "curBg": "event_ev01a",
+        "expBg": "stage_森_昼",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:67",
+        "type": "bg:stale_cg_hiding_stage",
+        "curBg": "event_ev01a",
+        "expBg": "stage_森_昼",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:68",
+        "type": "bg:stale_cg_hiding_stage",
+        "curBg": "event_ev01a",
+        "expBg": "stage_森_昼",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:69",
+        "type": "bg:stale_cg_hiding_stage",
+        "curBg": "event_ev01a",
+        "expBg": "stage_森_昼",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:70",
+        "type": "bg:stale_cg_hiding_stage",
+        "curBg": "event_ev01a",
+        "expBg": "stage_森_昼",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:71",
+        "type": "bg:stale_cg_hiding_stage",
+        "curBg": "event_ev01a",
+        "expBg": "stage_森_昼",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:72",
+        "type": "bg:stale_cg_hiding_stage",
+        "curBg": "event_ev01a",
+        "expBg": "stage_森_昼",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:73",
+        "type": "bg:stale_cg_hiding_stage",
+        "curBg": "event_ev01a",
+        "expBg": "stage_森_昼",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:74",
+        "type": "bg:stale_cg_hiding_stage",
+        "curBg": "event_ev01a",
+        "expBg": "stage_森_昼",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:75",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:76",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:77",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:78",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:79",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:80",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      },
+      {
+        "key": "n_s101_0:81",
+        "type": "bg:art_instead_of_black",
+        "curBg": "event_ev01a",
+        "expBg": "black",
+        "curPt": "",
+        "expSprites": 0
+      }
+    ]
+  },
+  "after": {
+    "version": "0.3.9",
+    "versionCode": 97,
+    "totalLines": 17394,
+    "totalTextOps": 17409,
+    "totalChoiceOps": 11,
+    "stageFiles": 80,
+    "eventFiles": 313,
+    "imageAssets": 393,
+    "portraitAssets": 576,
+    "galleryGroups": 56,
+    "missingArtCount": 0,
+    "artMissingOps": 0,
+    "bgDiff": 0,
+    "portraitPresenceDiff": 0,
+    "spriteListDiff": 0,
+    "cgWithPortraitOverlap": 0,
+    "duplicateSpriteLines": 0,
+    "nonVisualDiffsVs037": 0,
+    "spriteCounts": {
+      "0": 8600,
+      "1": 4167,
+      "2": 4302,
+      "3": 291,
+      "4": 34
+    },
+    "samples": []
+  },
+  "coordTable": {
+    "mode": "pc-exact-affine-projection",
+    "origCanvas": [
+      1280,
+      720
+    ],
+    "watchScene": [
+      432,
+      243
+    ],
+    "watchBgArea": {
+      "left": 0,
+      "top": 0,
+      "width": 432,
+      "height": 243
+    },
+    "scaleK": 0.3375,
+    "clipping": "overflow: hidden on .art (no artificial left>=0 clamping)",
+    "formula": {
+      "zres": "100 / (100 + zpos) * 100",
+      "level": "zres<=50 -> _3 (奥), zres<=100 -> _2 (前/中), zres<=150 -> _1 (手前), else _0",
+      "ox_base": "640 + xoffset * (levelZoom/100) + leveloffset[l][0] - pageW_L/2",
+      "oy_base": "360 + yoffset * (levelZoom/100) - leveloffset[l][1] - pageH_L/2",
+      "crop": "y in [0, 720] PC viewport, then tight alpha bbox, scaled by k=0.3375",
+      "left": "round(baseLeftWatch + xpos * (100/(100+zpos)) * 0.3375)",
+      "top": "round(baseTopWatch - ypos * (100/(100+zpos)) * 0.3375)"
+    },
+    "levels": {
+      "1": {
+        "count": 161,
+        "bytes": 4456744
+      },
+      "2": {
+        "count": 252,
+        "bytes": 5390443
+      },
+      "3": {
+        "count": 163,
+        "bytes": 2153591
+      }
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
   "package": "com.codex.yakata.rw5",
   "name": "死馆",
-  "versionName": "0.3.7",
-  "versionCode": 95,
+  "versionName": "0.3.9",
+  "versionCode": 97,
   "minPlatformVersion": 1000,
   "minAPILevel": 1,
   "icon": "/common/logo.png",

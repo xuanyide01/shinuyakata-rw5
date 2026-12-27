@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,hashlib,json,re,collections
 from PIL import Image
-R=Path(__file__).resolve().parents[1];LIB=R.parent/'可调用资源';C=R/'converted';COMMON=R/'src/common'
+R=Path(__file__).resolve().parents[1];LIB=Path(r'D:\codex\移植项目\shinuyakata-rw5\可调用资源');C=R/'converted';COMMON=R/'src/common'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 # Patch scripts whose speaker/text columns are shifted by the fan translation
 # exporter; fall back to the structurally correct data version and translate it.
@@ -110,6 +110,9 @@ def main():
  base=json.loads(legacy.read_text('utf8'));review=json.loads((C/'story-review.json').read_text('utf8'))
  assets=json.loads((C/'asset-map.json').read_text('utf8'));assetsById=assets['assets'];fbg={}
  stage_map={};event_map={}
+ for _mk,_aid in assets['map'].items():
+  if _mk.startswith('stage:'):stage_map[_mk.split(':')[1]]=_aid
+  elif _mk.startswith('event:'):event_map[_mk.split(':')[1]]=_aid
  for row in json.loads((C/'asset-requests.json').read_text('utf8'))['requests']:
   if row['kind'] not in ('stage','event'):continue
   key=row['kind']+':'+row['file']+':'+json.dumps(row.get('options') or {},sort_keys=True,ensure_ascii=False)
@@ -117,10 +120,11 @@ def main():
   if not aid:continue
   (stage_map if row['kind']=='stage' else event_map)[row['file']]=aid
   for use in row.get('uses',[]):fbg[(use['node'],use['textIndex'])]=aid
- portraits=json.loads((C/'portrait-map.json').read_text('utf8'));fpt={}
+ portraits=json.loads((C/'portrait-map.json').read_text('utf8'));fpt={};pframes=portraits.get('frames',{})
  for name,aid in portraits['map'].items():
   node,_,idx=name.rpartition(':');fpt[(node,int(idx))]=aid
  assetsById.update(portraits['assets'])
+ truth=json.loads((R/'reports/visual-truth.json').read_text('utf8'));truth_frames=truth['frames']
  _dims={}
  def portrait_dims(aid):
   if aid in _dims:return _dims[aid]
@@ -153,37 +157,35 @@ def main():
  for (name,label),node in nodes.items():
   s=node['raw'];sid=node['id'];si=node['sourceScene'];texts=s.get('texts',[]);decision=reviewed.get((name,si),{});allowed=set(decision.get('include',[]));reason=decision.get('excludedReason','pending-review')
   assert all(isinstance(i,int)and 0<=i<len(texts)for i in allowed)
-  ops=[];i=0;last_stage_file=None;last_event_file=None;last_stage_bg='black';last_bg='black';last_portrait=''
+  ops=[];i=0;last_bg='black';last_portrait='';last_sprites=[];last_pw=320;last_ph=254
   while i<len(texts):
    if i in allowed:
-    t=texts[i];snapshot=t[-1]if isinstance(t[-1],dict)else{};stage_file=None;event_file=None;stage_present=False;event_present=False
-    for layer in snapshot.get('data',[]):
-     if not isinstance(layer,list)or len(layer)<3 or not isinstance(layer[2],dict):continue
-     kind=layer[1];d=layer[2];redraw=d.get('redraw',{});redraw=redraw if isinstance(redraw,dict)else{};image=redraw.get('imageFile',{});image=image if isinstance(image,dict)else{};file=str(image.get('file',''))
-     if kind=='stage':
-      stage_present=True
-      if file:stage_file=file
-     if kind=='event':
-      event_present=True
-      if file:event_file=file
-    has_env=bool(snapshot.get('data'))
-    if stage_file:last_stage_file=stage_file
-    if event_file:last_event_file=event_file
-    if stage_present and last_stage_file and stage_map.get(last_stage_file):last_stage_bg=stage_map[last_stage_file]
-    if not has_env:
-     bg=last_bg
-     portrait=last_portrait
-    elif event_present:
-     bg=event_map.get(last_event_file)or last_stage_bg
+    t=texts[i];fr=truth_frames[f'{sid}:{i}']
+    bg_kind=fr['bgKind'];bg_file=fr['bgFile']
+    if bg_kind=='event':
+     bg=event_map.get(bg_file)or'black'
+     sprites=[]
      portrait=''
+     art=bg_file
+    elif bg_kind=='stage':
+     bg=stage_map.get(bg_file)or'black'
+     sprites=pframes.get(f'{sid}:{i}',[])
+     portrait=sprites[-1][0]if sprites else''
+     art=bg_file
     else:
-     bg=last_stage_bg
-     portrait=fpt.get((sid,i),'')
-    last_bg=bg;last_portrait=portrait
-    dims=portrait_dims(portrait)if portrait else None
-    pw=round(dims[0]*254/dims[1])if dims and dims[1]else 320
-    ph=254
-    text=clean(t[2]);op={'id':name+':'+label[1:]+':'+str(i),'type':'text','speaker':speaker(t[0]),'text':text,'background':bg,'portrait':portrait,'pw':pw,'ph':ph,'art':(event_file or stage_file or ''),'artMissing':bool((event_file or stage_file) and bg=='black' and (event_file or stage_file).lower()!='black'),'sourceStart':i,'sourceEnd':i}
+     bg='black'
+     sprites=pframes.get(f'{sid}:{i}',[])
+     portrait=sprites[-1][0]if sprites else''
+     art=''
+    if sprites:
+     pw=sprites[-1][1];ph=sprites[-1][2]
+    else:
+     dims=portrait_dims(portrait)if portrait else None
+     pw=round(dims[0]*254/dims[1])if dims and dims[1]else 320
+     ph=254
+    last_bg=bg;last_portrait=portrait;last_sprites=sprites;last_pw=pw;last_ph=ph
+    text=clean(t[2]);op={'id':name+':'+label[1:]+':'+str(i),'type':'text','speaker':speaker(t[0]),'text':text,'background':bg,'portrait':portrait,'pw':pw,'ph':ph,'art':art,'artMissing':bool(art and bg=='black' and art.lower()!='black'),'sourceStart':i,'sourceEnd':i}
+    if sprites:op['sprites']=sprites
     zh=translations.get(op['id'])
     if zh:op['text']=zh;op['translated']=True
     op['text']=reflow(NAME_FIX(op['text']))
@@ -197,10 +199,11 @@ def main():
   if rawchoices:
    translated=OPTIONS[name];assert len(translated)==len(rawchoices);items=[]
    for option,label_zh in zip(rawchoices,translated):items.append({'text':label_zh,'scene':target(option['storage'],option.get('target')),'changes':assignment(option['exp'])if option.get('exp')else[]})
-   _cbg=last_bg;_cpt=last_portrait
-   _cd=portrait_dims(_cpt)if _cpt else None
-   _cpw=round(_cd[0]*254/_cd[1])if _cd and _cd[1]else 320
-   ops.append({'id':sid+':choice','type':'choice','items':items,'background':_cbg,'portrait':_cpt,'pw':_cpw,'ph':254});choices+=1
+   _cbg=last_bg;_cpt=last_portrait;_cspr=last_sprites
+   _cpw=last_pw;_cph=last_ph
+   _choice_op={'id':sid+':choice','type':'choice','items':items,'background':_cbg,'portrait':_cpt,'pw':_cpw,'ph':_cph}
+   if _cspr:_choice_op['sprites']=_cspr
+   ops.append(_choice_op);choices+=1
   routes=[];ending='';rawnext=s.get('nexts',[])
   for edge in rawnext:
    storage=edge.get('storage','').lower()
@@ -232,7 +235,10 @@ def main():
   if not _m:continue
   cg_groups.setdefault(_m.group(1),[]).append(_aid)
  cg_gallery=[{'id':'cg_'+_g,'name':'CG %02d'%(n+1),'variants':_v}for n,(_g,_v) in enumerate(sorted(cg_groups.items()))]
- base['contentVersion']=version;base.setdefault('assets',{}).update(assetsById);base['scenes']=runtime;base['demo']=None;base['initial']=runtime[0]['id']
+ base['contentVersion']=version
+ _kept_assets={k:v for k,v in base.get('assets',{}).items()if not k.startswith('p_')}
+ _kept_assets.update(assetsById)
+ base['assets']=_kept_assets;base['scenes']=runtime;base['demo']=None;base['initial']=runtime[0]['id']
  base['gallery']=cg_gallery
  for _g in base['gallery']:
   if _g['id']=='forest':_g['name']='森林'
@@ -250,7 +256,8 @@ def main():
  write(C/'reviewed-story-text.json',kept)
  summary={'version':version,'effectiveScripts':len(effective),'sourceScenes':len(nodes),'originalTextRecords':sum(len(n['raw'].get('texts',[]))for n in nodes.values()),'includedOriginalRecords':len(kept),'pendingSegments':len(pending),'omittedOriginalRecords':sum(x['count']for x in pending),'choices':choices,'runtimeFlowPages':len(runtime),'unresolvedExits':unresolved,'fullOriginalStory':False,'fullGraphIndexed':True,'maxChapterFileBytes':max((COMMON/'story'/x['file']).stat().st_size for x in runtime)}
  write(R/'reports/story-build.json',summary);print(json.dumps(summary,ensure_ascii=False))
- manifest.update(versionName=version,versionCode=manifest['versionCode']+1);write(R/'src/manifest.json',manifest)
+ _next_code=manifest['versionCode']+1 if args.version and args.version!=manifest['versionName'] else manifest['versionCode']
+ manifest.update(versionName=version,versionCode=_next_code);write(R/'src/manifest.json',manifest)
  package=json.loads((R/'package.json').read_text('utf8'));package['version']=version;write(R/'package.json',package)
 
 if __name__=='__main__':main()

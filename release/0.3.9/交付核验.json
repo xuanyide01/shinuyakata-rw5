@@ -1,0 +1,27 @@
+{
+  "result": "passed",
+  "version": "0.3.9",
+  "versionCode": 97,
+  "bytes": 20432241,
+  "sha256": "b766d0b6d98e3ab7797e9dd26f999b211332440a6d1d26698dc2e649093a0cf1",
+  "certificateSha256": "4e8e1ee24968b0dad6d0956a7e14d848b38b22a203f39c389a45d8737bdc4585",
+  "binRpkSame": true,
+  "unitTestsPassed": 17,
+  "visualAudit": {
+    "missingArtCount": 0,
+    "artMissingOps": 0,
+    "bgDiff": 0,
+    "portraitPresenceDiff": 0,
+    "spriteListDiff": 0,
+    "cgWithPortraitOverlap": 0,
+    "duplicateSpriteLines": 0,
+    "nonVisualDiffsVs037": 0,
+    "imageAssets": 393,
+    "portraitAssets": 576
+  },
+  "zeroBlackBarLayout": true,
+  "pcExactPortraitProjection": true,
+  "negativeLeftEdgeClippingVerifiedOnEmulator": true,
+  "githubUploaded": true,
+  "physicalDeviceTested": false
+}

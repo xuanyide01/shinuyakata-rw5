@@ -391,7 +391,8 @@
   "stage_館_庭_18_2_昼": "/common/images/stage_館_庭_18_2_昼.jpg",
   "event_ev50a": "/common/images/event_ev50a.jpg",
   "event_ev50b": "/common/images/event_ev50b.jpg",
-  "event_ev51a": "/common/images/event_ev51a.jpg"
+  "event_ev51a": "/common/images/event_ev51a.jpg",
+  "event_ev10j": "/common/images/event_ev10j.jpg"
  },
  "map": {
   "stage:black:{}": "black",
@@ -786,8 +787,9 @@
   "stage:館_庭_18_2_昼:{}": "stage_館_庭_18_2_昼",
   "event:ev50a:{}": "event_ev50a",
   "event:ev50b:{}": "event_ev50b",
-  "event:ev51a:{}": "event_ev51a"
+  "event:ev51a:{}": "event_ev51a",
+  "event:ev10j:{}": "event_ev10j"
  },
  "missing": [],
- "bytes": 6325589
+ "bytes": 6332534
 }

@@ -1,0 +1,22 @@
+{
+  "file": "com.codex.yakata.rw5.debug.0.3.9.rpk",
+  "version": "0.3.9",
+  "bytes": 20432241,
+  "expandedBytes": 25523351,
+  "entries": 1222,
+  "sha256": "b766d0b6d98e3ab7797e9dd26f999b211332440a6d1d26698dc2e649093a0cf1",
+  "certificateSha256": "4e8e1ee24968b0dad6d0956a7e14d848b38b22a203f39c389a45d8737bdc4585",
+  "zipCRCValid": true,
+  "outerSignatureValid": true,
+  "innerSignatureValid": true,
+  "allFileDigestsValid": true,
+  "signedFiles": 1212,
+  "result": "passed",
+  "reviewedImageFiles": 1003,
+  "circularIcon": true,
+  "completeFontCoverage": true,
+  "saveSlots": 30,
+  "packageName": "com.codex.yakata.rw5",
+  "versionCode": 97,
+  "physicalDeviceTested": false
+}

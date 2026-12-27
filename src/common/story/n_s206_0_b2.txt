@@ -1,1 +1,1 @@
-[{"id":"s206.txt:start:256","type":"text","speaker":"","text":"刹那间――――","background":"stage_館_美亜の部屋_夜","portrait":"p_上位種の男_正面_服_通常","pw":141,"ph":254,"art":"","artMissing":false,"sourceStart":256,"sourceEnd":256}]
+[{"id":"s206.txt:start:256","type":"text","speaker":"","text":"刹那间――――","background":"stage_館_美亜の部屋_夜","portrait":"p_上位種の男_正面_服_通常_L2","pw":223,"ph":243,"art":"館_美亜の部屋_夜","artMissing":false,"sourceStart":256,"sourceEnd":256,"sprites":[["p_美亜_正面_夏服_苦しみ_L2",303,242,156,1],["p_上位種の男_正面_服_通常_L2",223,243,6,0]]}]
